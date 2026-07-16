@@ -1623,3 +1623,158 @@ document.addEventListener(
 updateSoundControl();
 updateChallengeProgress(1);
 runLoadingSequence();
+
+/* =========================================================
+   RESPONSIVE OPTION FEEDBACK POSITION
+   Moves feedback below the selected answer on tablets/phones
+   ========================================================= */
+
+function positionFeedbackBelowAnswer(
+    selectedButton,
+    feedbackElement
+) {
+    const tabletOrPhone =
+        window.matchMedia(
+            "(max-width: 900px)"
+        ).matches;
+
+    if (!tabletOrPhone) {
+        return;
+    }
+
+    const answerGrid =
+        selectedButton.closest(
+            ".answer-grid"
+        );
+
+    if (!answerGrid) {
+        return;
+    }
+
+    /*
+       Insert the feedback immediately after
+       the answer selected by the learner.
+    */
+
+    answerGrid.insertBefore(
+        feedbackElement,
+        selectedButton.nextSibling
+    );
+}
+
+function restoreDesktopFeedbackPositions() {
+    const desktopView =
+        window.matchMedia(
+            "(min-width: 901px)"
+        ).matches;
+
+    if (!desktopView) {
+        return;
+    }
+
+    const challengeConfigurations = [
+        {
+            screen:
+                challengeOneScreen,
+
+            feedback:
+                challengeOneFeedback,
+
+            button:
+                nextChallengeButton
+        },
+        {
+            screen:
+                challengeTwoScreen,
+
+            feedback:
+                challengeTwoFeedback,
+
+            button:
+                thirdChallengeButton
+        },
+        {
+            screen:
+                challengeThreeScreen,
+
+            feedback:
+                challengeThreeFeedback,
+
+            button:
+                completeMissionButton
+        }
+    ];
+
+    challengeConfigurations.forEach(
+        function (configuration) {
+            /*
+               Restore feedback to its original HTML
+               location on laptop and desktop screens.
+               CSS then displays it between the prompt
+               and the scene image.
+            */
+
+            configuration.screen.insertBefore(
+                configuration.feedback,
+                configuration.button
+            );
+        }
+    );
+}
+
+/* Challenge 1 responsive feedback */
+
+challengeOneAnswers.forEach(
+    function (button) {
+        button.addEventListener(
+            "click",
+            function () {
+                positionFeedbackBelowAnswer(
+                    button,
+                    challengeOneFeedback
+                );
+            }
+        );
+    }
+);
+
+/* Challenge 2 responsive feedback */
+
+challengeTwoAnswers.forEach(
+    function (button) {
+        button.addEventListener(
+            "click",
+            function () {
+                positionFeedbackBelowAnswer(
+                    button,
+                    challengeTwoFeedback
+                );
+            }
+        );
+    }
+);
+
+/* Challenge 3 responsive feedback */
+
+challengeThreeAnswers.forEach(
+    function (button) {
+        button.addEventListener(
+            "click",
+            function () {
+                positionFeedbackBelowAnswer(
+                    button,
+                    challengeThreeFeedback
+                );
+            }
+        );
+    }
+);
+
+/* Restore the desktop arrangement when screen size changes */
+
+window.addEventListener(
+    "resize",
+    function () {
+        restoreDesktopFeedbackPositions();
+    }
+);
