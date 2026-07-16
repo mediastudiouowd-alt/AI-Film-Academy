@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Film Academy</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-glow background-glow-one"></div>
+    <div class="background-glow background-glow-two"></div>
+
+    <div class="film-grain"></div>
+
+    <button
+        id="sound-toggle"
+        class="sound-toggle"
+        aria-label="Turn sound on or off"
+        title="Sound"
+    >
+        SOUND: OFF
+    </button>
+
+    <main class="game-container">
+
+        <div id="game-hud" class="game-hud hidden">
+
+            <p>
+                MISSION 01
+            </p>
+
+            <div class="progress-area">
+
+                <p id="challenge-progress">
+                    CHALLENGE 1 OF 3
+                </p>
+
+                <div class="progress-track">
+
+                    <div
+                        id="progress-fill"
+                        class="progress-fill"
+                    ></div>
+
+                </div>
+
+            </div>
+
+            <p>
+                XP:
+                <span id="xp-display">0</span>
+            </p>
+
+        </div>
+
+        <!-- START SCREEN -->
+
+        <section id="start-screen" class="screen start-screen">
+
+            <p class="academy-label">
+                INTERACTIVE LEARNING EXPERIENCE
+            </p>
+
+            <h1>
+                AI Film Academy
+            </h1>
+
+            <p class="start-description">
+                Learn cinematography through cinematic decision-making.
+            </p>
+
+            <div class="start-details">
+
+                <span>3 Challenges</span>
+                <span>300 XP</span>
+                <span>1 Badge</span>
+
+            </div>
+
+            <button
+                id="start-button"
+                class="primary-button"
+            >
+                START MISSION
+            </button>
+
+            <p class="start-hint">
+                Mission 01: Shot Sizes
+            </p>
+
+        </section>
+
+        <!-- MISSION BRIEFING -->
+
+        <section id="mission-screen" class="screen hidden">
+
+            <p class="mission-label">
+                MISSION 01
+            </p>
+
+            <h2>
+                Shot Sizes
+            </h2>
+
+            <p class="screen-description">
+                Learn how different shot sizes affect emotion,
+                movement and visual storytelling.
+            </p>
+
+            <div class="information-card">
+
+                <div class="information-icon">
+                    01
+                </div>
+
+                <div>
+
+                    <h3>
+                        Your Objective
+                    </h3>
+
+                    <p>
+                        Choose the camera shot that best communicates
+                        the intended emotion, action and story information.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="learning-outcomes">
+
+                <div class="learning-item">
+
+                    <strong>
+                        Close-Up
+                    </strong>
+
+                    <span>
+                        Emotion and intimacy
+                    </span>
+
+                </div>
+
+                <div class="learning-item">
+
+                    <strong>
+                        Medium Shot
+                    </strong>
+
+                    <span>
+                        Character and action
+                    </span>
+
+                </div>
+
+                <div class="learning-item">
+
+                    <strong>
+                        Wide Shot
+                    </strong>
+
+                    <span>
+                        Space and environment
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button
+                id="continue-button"
+                class="primary-button"
+            >
+                BEGIN CHALLENGE
+            </button>
+
+        </section>
+
+        <!-- CHALLENGE 1 -->
+
+        <section
+            id="challenge-one-screen"
+            class="screen hidden"
+        >
+
+            <p class="mission-label">
+                CHALLENGE 01
+            </p>
+
+            <h2>
+                Reveal Emotion
+            </h2>
+
+            <p class="screen-description">
+                The character has just received devastating news.
+                Which shot size would best reveal their emotional reaction?
+            </p>
+
+            <div class="scene-preview">
+
+                <div
+                    id="challenge-one-placeholder"
+                    class="scene-placeholder"
+                >
+
+                    <div class="preview-icon">
+                        01
+                    </div>
+
+                    <p class="scene-title">
+                        Scene Preview
+                    </p>
+
+                    <span>
+                        A distressed character sits alone in a quiet room.
+                    </span>
+
+                </div>
+
+                <img
+                    id="challenge-one-image"
+                    class="scene-image hidden"
+                    src=""
+                    alt="Selected cinematography shot preview"
+                >
+
+            </div>
+
+            <div class="answer-grid">
+
+                <button
+                    class="answer-button challenge-one-answer"
+                    data-answer="wide"
+                >
+                    <span class="answer-number">
+                        A
+                    </span>
+
+                    Wide Shot
+                </button>
+
+                <button
+                    class="answer-button challenge-one-answer"
+                    data-answer="medium"
+                >
+                    <span class="answer-number">
+                        B
+                    </span>
+
+                    Medium Shot
+                </button>
+
+                <button
+                    class="answer-button challenge-one-answer"
+                    data-answer="close"
+                >
+                    <span class="answer-number">
+                        C
+                    </span>
+
+                    Close-Up
+                </button>
+
+            </div>
+
+            <div
+                id="challenge-one-feedback"
+                class="feedback-message"
+            ></div>
+
+            <button
+                id="next-challenge-button"
+                class="primary-button hidden"
+            >
+                NEXT CHALLENGE
+            </button>
+
+        </section>
+
+        <!-- CHALLENGE 2 -->
+
+        <section
+            id="challenge-two-screen"
+            class="screen hidden"
+        >
+
+            <p class="mission-label">
+                CHALLENGE 02
+            </p>
+
+            <h2>
+                Show Isolation
+            </h2>
+
+            <p class="screen-description">
+                The character feels alone and disconnected from the world.
+                Which shot size would best emphasise their isolation?
+            </p>
+
+            <div class="scene-preview isolation-scene">
+
+                <div
+                    id="challenge-two-placeholder"
+                    class="scene-placeholder"
+                >
+
+                    <div class="preview-icon">
+                        02
+                    </div>
+
+                    <p class="scene-title">
+                        Scene Preview
+                    </p>
+
+                    <span>
+                        A lone character stands in a large, empty location.
+                    </span>
+
+                </div>
+
+                <img
+                    id="challenge-two-image"
+                    class="scene-image hidden"
+                    src=""
+                    alt="Selected isolation shot preview"
+                >
+
+            </div>
+
+            <div class="answer-grid">
+
+                <button
+                    class="answer-button challenge-two-answer"
+                    data-answer="close"
+                >
+                    <span class="answer-number">
+                        A
+                    </span>
+
+                    Close-Up
+                </button>
+
+                <button
+                    class="answer-button challenge-two-answer"
+                    data-answer="medium"
+                >
+                    <span class="answer-number">
+                        B
+                    </span>
+
+                    Medium Shot
+                </button>
+
+                <button
+                    class="answer-button challenge-two-answer"
+                    data-answer="wide"
+                >
+                    <span class="answer-number">
+                        C
+                    </span>
+
+                    Wide Shot
+                </button>
+
+            </div>
+
+            <div
+                id="challenge-two-feedback"
+                class="feedback-message"
+            ></div>
+
+            <button
+                id="third-challenge-button"
+                class="primary-button hidden"
+            >
+                NEXT CHALLENGE
+            </button>
+
+        </section>
+
+        <!-- CHALLENGE 3 -->
+
+        <section
+            id="challenge-three-screen"
+            class="screen hidden"
+        >
+
+            <p class="mission-label">
+                CHALLENGE 03
+            </p>
+
+            <h2>
+                Balance Character and Action
+            </h2>
+
+            <p class="screen-description">
+                A character enters a room, discovers an unexpected visitor,
+                and reacts while slowly approaching them.
+                Which shot size best shows both the reaction and movement?
+            </p>
+
+            <div class="scene-preview action-scene">
+
+                <div
+                    id="challenge-three-placeholder"
+                    class="scene-placeholder"
+                >
+
+                    <div class="preview-icon">
+                        03
+                    </div>
+
+                    <p class="scene-title">
+                        Scene Preview
+                    </p>
+
+                    <span>
+                        A surprised character approaches an unexpected visitor.
+                    </span>
+
+                </div>
+
+                <img
+                    id="challenge-three-image"
+                    class="scene-image hidden"
+                    src=""
+                    alt="Selected character and action shot preview"
+                >
+
+            </div>
+
+            <div class="answer-grid">
+
+                <button
+                    class="answer-button challenge-three-answer"
+                    data-answer="wide"
+                >
+                    <span class="answer-number">
+                        A
+                    </span>
+
+                    Wide Shot
+                </button>
+
+                <button
+                    class="answer-button challenge-three-answer"
+                    data-answer="medium"
+                >
+                    <span class="answer-number">
+                        B
+                    </span>
+
+                    Medium Shot
+                </button>
+
+                <button
+                    class="answer-button challenge-three-answer"
+                    data-answer="close"
+                >
+                    <span class="answer-number">
+                        C
+                    </span>
+
+                    Close-Up
+                </button>
+
+            </div>
+
+            <div
+                id="challenge-three-feedback"
+                class="feedback-message"
+            ></div>
+
+            <button
+                id="complete-mission-button"
+                class="primary-button hidden"
+            >
+                COMPLETE MISSION
+            </button>
+
+        </section>
+
+        <!-- BADGE UNLOCK SCREEN -->
+
+        <section
+            id="badge-screen"
+            class="screen hidden"
+        >
+
+            <p class="mission-label">
+                ACHIEVEMENT UNLOCKED
+            </p>
+
+            <div class="badge-container">
+
+                <div class="badge-rays"></div>
+
+                <div class="achievement-badge">
+
+                    <span class="badge-camera">
+                        ◉
+                    </span>
+
+                    <span class="badge-star">
+                        ★
+                    </span>
+
+                </div>
+
+            </div>
+
+            <p class="badge-unlocked-label">
+                BADGE UNLOCKED
+            </p>
+
+            <h2>
+                Master of Framing
+            </h2>
+
+            <p class="screen-description">
+                You demonstrated how shot size can shape emotion,
+                movement, context and audience attention.
+            </p>
+
+            <div class="mastery-list">
+
+                <div>
+                    <span class="mastery-check">
+                        ✓
+                    </span>
+
+                    Close-Up for emotion
+                </div>
+
+                <div>
+                    <span class="mastery-check">
+                        ✓
+                    </span>
+
+                    Medium Shot for action
+                </div>
+
+                <div>
+                    <span class="mastery-check">
+                        ✓
+                    </span>
+
+                    Wide Shot for environment
+                </div>
+
+            </div>
+
+            <button
+                id="continue-reflection-button"
+                class="primary-button"
+            >
+                CONTINUE TO REFLECTION
+            </button>
+
+        </section>
+
+        <!-- REFLECTION SCREEN -->
+
+        <section
+            id="reflection-screen"
+            class="screen hidden"
+        >
+
+            <p class="mission-label">
+                QUICK REFLECTION
+            </p>
+
+            <h2>
+                Apply What You Learned
+            </h2>
+
+            <p class="screen-description">
+                Imagine a character quietly realises that someone
+                they trusted has betrayed them.
+            </p>
+
+            <div class="reflection-card">
+
+                <h3>
+                    Which shot size would you choose to emphasise
+                    their emotional realisation?
+                </h3>
+
+                <div class="reflection-options">
+
+                    <label class="reflection-option">
+
+                        <input
+                            type="radio"
+                            name="reflection-answer"
+                            value="wide"
+                        >
+
+                        <span class="radio-design"></span>
+
+                        <span>
+
+                            <strong>
+                                Wide Shot
+                            </strong>
+
+                            <small>
+                                Emphasise the location and surroundings
+                            </small>
+
+                        </span>
+
+                    </label>
+
+                    <label class="reflection-option">
+
+                        <input
+                            type="radio"
+                            name="reflection-answer"
+                            value="medium"
+                        >
+
+                        <span class="radio-design"></span>
+
+                        <span>
+
+                            <strong>
+                                Medium Shot
+                            </strong>
+
+                            <small>
+                                Balance facial reaction and body language
+                            </small>
+
+                        </span>
+
+                    </label>
+
+                    <label class="reflection-option">
+
+                        <input
+                            type="radio"
+                            name="reflection-answer"
+                            value="close"
+                        >
+
+                        <span class="radio-design"></span>
+
+                        <span>
+
+                            <strong>
+                                Close-Up
+                            </strong>
+
+                            <small>
+                                Focus attention on subtle facial emotion
+                            </small>
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <label
+                    for="reflection-text"
+                    class="reflection-text-label"
+                >
+                    Briefly explain your choice:
+                </label>
+
+                <textarea
+                    id="reflection-text"
+                    rows="4"
+                    maxlength="300"
+                    placeholder="Write one or two sentences..."
+                ></textarea>
+
+                <div class="character-counter">
+
+                    <span id="character-count">
+                        0
+                    </span>
+
+                    / 300
+                </div>
+
+            </div>
+
+            <div
+                id="reflection-feedback"
+                class="reflection-feedback"
+            ></div>
+
+            <button
+                id="submit-reflection-button"
+                class="primary-button"
+            >
+                SUBMIT REFLECTION
+            </button>
+
+        </section>
+
+        <!-- COMPLETION SCREEN -->
+
+        <section
+            id="completion-screen"
+            class="screen hidden"
+        >
+
+            <p class="mission-label">
+                MISSION COMPLETE
+            </p>
+
+            <div class="completion-badge">
+                ✓
+            </div>
+
+            <h2>
+                Shot Size Specialist
+            </h2>
+
+            <p class="screen-description">
+                You completed all three challenges and reflected
+                on how shot size guides audience attention.
+            </p>
+
+            <div class="results-card">
+
+                <div class="result-item">
+
+                    <span>
+                        Total XP
+                    </span>
+
+                    <strong id="final-xp-display">
+                        300
+                    </strong>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span>
+                        Challenges Completed
+                    </span>
+
+                    <strong>
+                        3 / 3
+                    </strong>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span>
+                        Reflection
+                    </span>
+
+                    <strong>
+                        Completed
+                    </strong>
+
+                </div>
+
+                <div class="result-item">
+
+                    <span>
+                        Badge Earned
+                    </span>
+
+                    <strong>
+                        Master of Framing
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="next-mission-card">
+
+                <div class="lock-icon">
+                    🔒
+                </div>
+
+                <div class="next-mission-content">
+
+                    <p class="next-mission-label">
+                        NEXT MISSION
+                    </p>
+
+                    <h3>
+                        Mission 02: Camera Angles
+                    </h3>
+
+                    <p>
+                        Explore how high, low and eye-level angles
+                        shape power, vulnerability and perspective.
+                    </p>
+
+                </div>
+
+                <span class="coming-soon-label">
+                    COMING SOON
+                </span>
+
+            </div>
+
+            <button
+                id="play-again-button"
+                class="primary-button"
+            >
+                PLAY AGAIN
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
