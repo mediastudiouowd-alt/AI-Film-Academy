@@ -1,112 +1,86 @@
+"use strict";
+
+/* =========================================================
+   SCREEN REFERENCES
+   ========================================================= */
+
+const loadingScreen =
+    document.getElementById("loading-screen");
+
+const loadingFill =
+    document.getElementById("loading-fill");
+
+const loadingPercentage =
+    document.getElementById("loading-percentage");
+
 const startScreen =
-    document.getElementById(
-        "start-screen"
-    );
+    document.getElementById("start-screen");
 
 const missionScreen =
-    document.getElementById(
-        "mission-screen"
-    );
+    document.getElementById("mission-screen");
 
 const challengeOneScreen =
-    document.getElementById(
-        "challenge-one-screen"
-    );
+    document.getElementById("challenge-one-screen");
 
 const challengeTwoScreen =
-    document.getElementById(
-        "challenge-two-screen"
-    );
+    document.getElementById("challenge-two-screen");
 
 const challengeThreeScreen =
-    document.getElementById(
-        "challenge-three-screen"
-    );
+    document.getElementById("challenge-three-screen");
 
 const badgeScreen =
-    document.getElementById(
-        "badge-screen"
-    );
+    document.getElementById("badge-screen");
 
 const reflectionScreen =
-    document.getElementById(
-        "reflection-screen"
-    );
+    document.getElementById("reflection-screen");
 
 const completionScreen =
-    document.getElementById(
-        "completion-screen"
-    );
+    document.getElementById("completion-screen");
+
+/* =========================================================
+   HUD REFERENCES
+   ========================================================= */
 
 const gameHud =
-    document.getElementById(
-        "game-hud"
-    );
+    document.getElementById("game-hud");
 
 const xpDisplay =
-    document.getElementById(
-        "xp-display"
-    );
-
-const challengeProgress =
-    document.getElementById(
-        "challenge-progress"
-    );
-
-const progressFill =
-    document.getElementById(
-        "progress-fill"
-    );
+    document.getElementById("xp-display");
 
 const finalXpDisplay =
-    document.getElementById(
-        "final-xp-display"
-    );
+    document.getElementById("final-xp-display");
+
+const challengeProgress =
+    document.getElementById("challenge-progress");
+
+const progressPercentage =
+    document.getElementById("progress-percentage");
+
+const progressFill =
+    document.getElementById("progress-fill");
+
+/* =========================================================
+   SOUND REFERENCES
+   ========================================================= */
 
 const soundToggle =
-    document.getElementById(
-        "sound-toggle"
-    );
+    document.getElementById("sound-toggle");
 
-const challengeOnePlaceholder =
-    document.getElementById(
-        "challenge-one-placeholder"
-    );
+const soundIcon =
+    document.getElementById("sound-icon");
 
-const challengeOneImage =
-    document.getElementById(
-        "challenge-one-image"
-    );
+const soundLabel =
+    document.getElementById("sound-label");
 
-const challengeTwoPlaceholder =
-    document.getElementById(
-        "challenge-two-placeholder"
-    );
-
-const challengeTwoImage =
-    document.getElementById(
-        "challenge-two-image"
-    );
-
-const challengeThreePlaceholder =
-    document.getElementById(
-        "challenge-three-placeholder"
-    );
-
-const challengeThreeImage =
-    document.getElementById(
-        "challenge-three-image"
-    );
+/* =========================================================
+   BUTTON REFERENCES
+   ========================================================= */
 
 const startButton =
-    document.getElementById(
-        "start-button"
-    );
+    document.getElementById("start-button");
 
 const continueButton =
-    document.getElementById(
-        "continue-button"
-    );
+    document.getElementById("continue-button");
 
 const nextChallengeButton =
     document.getElementById(
@@ -138,19 +112,18 @@ const playAgainButton =
         "play-again-button"
     );
 
-const challengeOneAnswers =
-    document.querySelectorAll(
-        ".challenge-one-answer"
+/* =========================================================
+   CHALLENGE 1 REFERENCES
+   ========================================================= */
+
+const challengeOnePlaceholder =
+    document.getElementById(
+        "challenge-one-placeholder"
     );
 
-const challengeTwoAnswers =
-    document.querySelectorAll(
-        ".challenge-two-answer"
-    );
-
-const challengeThreeAnswers =
-    document.querySelectorAll(
-        ".challenge-three-answer"
+const challengeOneImage =
+    document.getElementById(
+        "challenge-one-image"
     );
 
 const challengeOneFeedback =
@@ -158,15 +131,62 @@ const challengeOneFeedback =
         "challenge-one-feedback"
     );
 
+const challengeOneAnswers =
+    document.querySelectorAll(
+        ".challenge-one-answer"
+    );
+
+/* =========================================================
+   CHALLENGE 2 REFERENCES
+   ========================================================= */
+
+const challengeTwoPlaceholder =
+    document.getElementById(
+        "challenge-two-placeholder"
+    );
+
+const challengeTwoImage =
+    document.getElementById(
+        "challenge-two-image"
+    );
+
 const challengeTwoFeedback =
     document.getElementById(
         "challenge-two-feedback"
+    );
+
+const challengeTwoAnswers =
+    document.querySelectorAll(
+        ".challenge-two-answer"
+    );
+
+/* =========================================================
+   CHALLENGE 3 REFERENCES
+   ========================================================= */
+
+const challengeThreePlaceholder =
+    document.getElementById(
+        "challenge-three-placeholder"
+    );
+
+const challengeThreeImage =
+    document.getElementById(
+        "challenge-three-image"
     );
 
 const challengeThreeFeedback =
     document.getElementById(
         "challenge-three-feedback"
     );
+
+const challengeThreeAnswers =
+    document.querySelectorAll(
+        ".challenge-three-answer"
+    );
+
+/* =========================================================
+   REFLECTION REFERENCES
+   ========================================================= */
 
 const reflectionText =
     document.getElementById(
@@ -183,6 +203,19 @@ const reflectionFeedback =
         "reflection-feedback"
     );
 
+/* =========================================================
+   CONFETTI
+   ========================================================= */
+
+const confettiContainer =
+    document.getElementById(
+        "confetti-container"
+    );
+
+/* =========================================================
+   GAME STATE
+   ========================================================= */
+
 let xp = 0;
 
 let challengeOneCompleted = false;
@@ -190,13 +223,58 @@ let challengeTwoCompleted = false;
 let challengeThreeCompleted = false;
 
 let soundEnabled = false;
+
 let audioContext = null;
 let ambientOscillator = null;
 let ambientGain = null;
 
-function showScreen(
-    screenToShow
-) {
+/* =========================================================
+   LOADING EXPERIENCE
+   ========================================================= */
+
+function runLoadingSequence() {
+    let progress = 0;
+
+    const loadingTimer =
+        window.setInterval(function () {
+            const increase =
+                Math.floor(
+                    Math.random() * 13
+                ) + 5;
+
+            progress = Math.min(
+                progress + increase,
+                100
+            );
+
+            loadingFill.style.width =
+                progress + "%";
+
+            loadingPercentage.textContent =
+                progress + "%";
+
+            if (progress >= 100) {
+                window.clearInterval(
+                    loadingTimer
+                );
+
+                window.setTimeout(
+                    function () {
+                        loadingScreen.classList.add(
+                            "loading-complete"
+                        );
+                    },
+                    350
+                );
+            }
+        }, 115);
+}
+
+/* =========================================================
+   SCREEN MANAGEMENT
+   ========================================================= */
+
+function showScreen(screenToShow) {
     const screens =
         document.querySelectorAll(
             ".screen"
@@ -220,30 +298,98 @@ function showScreen(
     });
 }
 
+/* =========================================================
+   HUD AND XP
+   ========================================================= */
+
 function updateChallengeProgress(
     challengeNumber
 ) {
+    const percentage =
+        Math.round(
+            challengeNumber / 3 * 100
+        );
+
     challengeProgress.textContent =
         "CHALLENGE "
         + challengeNumber
         + " OF 3";
 
-    const percentage =
-        challengeNumber
-        / 3
-        * 100;
+    progressPercentage.textContent =
+        percentage + "%";
 
     progressFill.style.width =
         percentage + "%";
 }
 
-function updateXp(
-    amount
+function animateNumber(
+    element,
+    from,
+    to,
+    duration
 ) {
-    xp = xp + amount;
+    const startTime =
+        performance.now();
 
-    xpDisplay.textContent = xp;
+    function updateNumber(
+        currentTime
+    ) {
+        const elapsed =
+            currentTime - startTime;
+
+        const progress =
+            Math.min(
+                elapsed / duration,
+                1
+            );
+
+        const easedProgress =
+            1 -
+            Math.pow(
+                1 - progress,
+                3
+            );
+
+        const currentValue =
+            Math.round(
+                from
+                + (
+                    to - from
+                )
+                * easedProgress
+            );
+
+        element.textContent =
+            currentValue;
+
+        if (progress < 1) {
+            requestAnimationFrame(
+                updateNumber
+            );
+        }
+    }
+
+    requestAnimationFrame(
+        updateNumber
+    );
 }
+
+function updateXp(amount) {
+    const oldXp = xp;
+
+    xp += amount;
+
+    animateNumber(
+        xpDisplay,
+        oldXp,
+        xp,
+        650
+    );
+}
+
+/* =========================================================
+   ANSWER HELPERS
+   ========================================================= */
 
 function resetFeedbackStyle(
     feedbackElement
@@ -322,13 +468,22 @@ function showChallengeImage(
     );
 }
 
+/* =========================================================
+   AUDIO ENGINE
+   ========================================================= */
+
 function createAudioContext() {
     if (!audioContext) {
+        const AudioContextClass =
+            window.AudioContext
+            || window.webkitAudioContext;
+
+        if (!AudioContextClass) {
+            return false;
+        }
+
         audioContext =
-            new (
-                window.AudioContext
-                || window.webkitAudioContext
-            )();
+            new AudioContextClass();
     }
 
     if (
@@ -337,19 +492,28 @@ function createAudioContext() {
     ) {
         audioContext.resume();
     }
+
+    return true;
 }
 
 function playTone(
     frequency,
     duration,
-    type,
-    volume
+    type = "sine",
+    volume = 0.035,
+    delay = 0
 ) {
     if (!soundEnabled) {
         return;
     }
 
-    createAudioContext();
+    if (!createAudioContext()) {
+        return;
+    }
+
+    const startTime =
+        audioContext.currentTime
+        + delay;
 
     const oscillator =
         audioContext.createOscillator();
@@ -357,85 +521,79 @@ function playTone(
     const gain =
         audioContext.createGain();
 
-    oscillator.type =
-        type || "sine";
+    oscillator.type = type;
 
-    oscillator.frequency.setValueAtTime(
-        frequency,
-        audioContext.currentTime
-    );
+    oscillator.frequency
+        .setValueAtTime(
+            frequency,
+            startTime
+        );
 
-    gain.gain.setValueAtTime(
-        volume || 0.05,
-        audioContext.currentTime
-    );
+    gain.gain
+        .setValueAtTime(
+            volume,
+            startTime
+        );
 
-    gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        audioContext.currentTime
-        + duration
-    );
+    gain.gain
+        .exponentialRampToValueAtTime(
+            0.0001,
+            startTime + duration
+        );
 
     oscillator.connect(gain);
+
     gain.connect(
         audioContext.destination
     );
 
-    oscillator.start();
+    oscillator.start(startTime);
+
     oscillator.stop(
-        audioContext.currentTime
-        + duration
+        startTime + duration
     );
 }
 
 function playClickSound() {
     playTone(
-        330,
-        0.08,
+        380,
+        0.075,
         "sine",
-        0.025
+        0.018
     );
 }
 
 function playIncorrectSound() {
     playTone(
-        170,
-        0.18,
+        175,
+        0.17,
         "triangle",
         0.035
     );
 
-    window.setTimeout(
-        function () {
-            playTone(
-                130,
-                0.2,
-                "triangle",
-                0.03
-            );
-        },
-        90
+    playTone(
+        125,
+        0.22,
+        "triangle",
+        0.03,
+        0.09
     );
 }
 
 function playCorrectSound() {
     playTone(
         440,
-        0.15,
+        0.14,
         "sine",
-        0.035
+        0.03
     );
 
-    window.setTimeout(
-        function () {
-            playTone(
-                660,
-                0.2,
-                "sine",
-                0.04
-            );
-        },
-        110
+    playTone(
+        660,
+        0.22,
+        "sine",
+        0.038,
+        0.1
     );
 }
 
@@ -449,20 +607,35 @@ function playBadgeSound() {
         ];
 
     notes.forEach(
-        function (
-            note,
-            index
-        ) {
-            window.setTimeout(
-                function () {
-                    playTone(
-                        note,
-                        0.35,
-                        "sine",
-                        0.035
-                    );
-                },
-                index * 120
+        function (note, index) {
+            playTone(
+                note,
+                0.34,
+                "sine",
+                0.032,
+                index * 0.12
+            );
+        }
+    );
+}
+
+function playCompletionSound() {
+    const notes =
+        [
+            523,
+            659,
+            784,
+            1046
+        ];
+
+    notes.forEach(
+        function (note, index) {
+            playTone(
+                note,
+                0.42,
+                "sine",
+                0.034,
+                index * 0.13
             );
         }
     );
@@ -472,11 +645,10 @@ function startAmbientSound() {
     if (
         !soundEnabled
         || ambientOscillator
+        || !createAudioContext()
     ) {
         return;
     }
-
-    createAudioContext();
 
     ambientOscillator =
         audioContext.createOscillator();
@@ -489,13 +661,13 @@ function startAmbientSound() {
 
     ambientOscillator.frequency
         .setValueAtTime(
-            55,
+            54,
             audioContext.currentTime
         );
 
     ambientGain.gain
         .setValueAtTime(
-            0.006,
+            0.004,
             audioContext.currentTime
         );
 
@@ -515,30 +687,146 @@ function stopAmbientSound() {
         return;
     }
 
-    ambientOscillator.stop();
-    ambientOscillator.disconnect();
+    try {
+        ambientOscillator.stop();
+        ambientOscillator.disconnect();
+    } catch (error) {
+        console.warn(
+            "Ambient audio could not stop cleanly.",
+            error
+        );
+    }
 
     ambientOscillator = null;
     ambientGain = null;
 }
 
-function updateSoundButton() {
+function updateSoundControl() {
     if (soundEnabled) {
-        soundToggle.textContent =
-            "SOUND: ON";
-
         soundToggle.classList.add(
-            "sound-on"
+            "sound-enabled"
         );
-    } else {
-        soundToggle.textContent =
-            "SOUND: OFF";
 
+        soundLabel.textContent =
+            "SOUND ON";
+
+        soundIcon.textContent =
+            "◕";
+    } else {
         soundToggle.classList.remove(
-            "sound-on"
+            "sound-enabled"
         );
+
+        soundLabel.textContent =
+            "SOUND OFF";
+
+        soundIcon.textContent =
+            "◖";
     }
 }
+
+/* =========================================================
+   CONFETTI
+   ========================================================= */
+
+function launchConfetti(
+    amount = 90
+) {
+    const colors =
+        [
+            "#6558f5",
+            "#988fff",
+            "#4d8cff",
+            "#4dd9e8",
+            "#53e493",
+            "#ffd36a",
+            "#ffffff"
+        ];
+
+    confettiContainer.innerHTML = "";
+
+    for (
+        let index = 0;
+        index < amount;
+        index += 1
+    ) {
+        const piece =
+            document.createElement(
+                "span"
+            );
+
+        piece.className =
+            "confetti-piece";
+
+        piece.style.left =
+            Math.random() * 100
+            + "vw";
+
+        piece.style.backgroundColor =
+            colors[
+                Math.floor(
+                    Math.random()
+                    * colors.length
+                )
+            ];
+
+        piece.style.setProperty(
+            "--duration",
+            2.8
+            + Math.random() * 2.2
+            + "s"
+        );
+
+        piece.style.setProperty(
+            "--drift",
+            (
+                Math.random() * 260
+                - 130
+            ) + "px"
+        );
+
+        piece.style.setProperty(
+            "--rotation",
+            (
+                Math.random() * 900
+                - 450
+            ) + "deg"
+        );
+
+        piece.style.animationDelay =
+            Math.random() * 0.8
+            + "s";
+
+        piece.style.width =
+            6 + Math.random() * 7
+            + "px";
+
+        piece.style.height =
+            9 + Math.random() * 12
+            + "px";
+
+        piece.style.borderRadius =
+            Math.random() > 0.55
+            ? "50%"
+            : "2px";
+
+        confettiContainer.appendChild(
+            piece
+        );
+    }
+
+    window.setTimeout(
+        function () {
+            confettiContainer.innerHTML =
+                "";
+        },
+        6000
+    );
+}
+
+/* =========================================================
+   REFLECTION RESET
+   ========================================================= */
 
 function resetReflection() {
     const reflectionAnswers =
@@ -553,9 +841,17 @@ function resetReflection() {
     );
 
     reflectionText.value = "";
-    characterCount.textContent = "0";
-    reflectionFeedback.textContent = "";
+
+    characterCount.textContent =
+        "0";
+
+    reflectionFeedback.textContent =
+        "";
 }
+
+/* =========================================================
+   FULL GAME RESET
+   ========================================================= */
 
 function resetGame() {
     xp = 0;
@@ -564,14 +860,22 @@ function resetGame() {
     challengeTwoCompleted = false;
     challengeThreeCompleted = false;
 
-    xpDisplay.textContent = "0";
-    finalXpDisplay.textContent = "0";
+    xpDisplay.textContent =
+        "0";
+
+    finalXpDisplay.textContent =
+        "0";
 
     updateChallengeProgress(1);
 
-    challengeOneFeedback.textContent = "";
-    challengeTwoFeedback.textContent = "";
-    challengeThreeFeedback.textContent = "";
+    challengeOneFeedback.textContent =
+        "";
+
+    challengeTwoFeedback.textContent =
+        "";
+
+    challengeThreeFeedback.textContent =
+        "";
 
     resetFeedbackStyle(
         challengeOneFeedback
@@ -598,6 +902,7 @@ function resetGame() {
     );
 
     challengeOneImage.src = "";
+
     challengeOneImage.classList.add(
         "hidden"
     );
@@ -607,6 +912,7 @@ function resetGame() {
     );
 
     challengeTwoImage.src = "";
+
     challengeTwoImage.classList.add(
         "hidden"
     );
@@ -616,6 +922,7 @@ function resetGame() {
     );
 
     challengeThreeImage.src = "";
+
     challengeThreeImage.classList.add(
         "hidden"
     );
@@ -642,10 +949,16 @@ function resetGame() {
         "hidden"
     );
 
+    confettiContainer.innerHTML = "";
+
     showScreen(
         startScreen
     );
 }
+
+/* =========================================================
+   SOUND TOGGLE
+   ========================================================= */
 
 soundToggle.addEventListener(
     "click",
@@ -653,7 +966,7 @@ soundToggle.addEventListener(
         soundEnabled =
             !soundEnabled;
 
-        updateSoundButton();
+        updateSoundControl();
 
         if (soundEnabled) {
             createAudioContext();
@@ -662,7 +975,7 @@ soundToggle.addEventListener(
 
             playTone(
                 520,
-                0.15,
+                0.16,
                 "sine",
                 0.03
             );
@@ -672,23 +985,31 @@ soundToggle.addEventListener(
     }
 );
 
-document.querySelectorAll(
-    "button"
-).forEach(
-    function (button) {
-        button.addEventListener(
-            "click",
-            function () {
-                if (
-                    button
-                    !== soundToggle
-                ) {
-                    playClickSound();
+/* =========================================================
+   GENERAL BUTTON SOUND
+   ========================================================= */
+
+document
+    .querySelectorAll("button")
+    .forEach(
+        function (button) {
+            button.addEventListener(
+                "click",
+                function () {
+                    if (
+                        button !==
+                        soundToggle
+                    ) {
+                        playClickSound();
+                    }
                 }
-            }
-        );
-    }
-);
+            );
+        }
+    );
+
+/* =========================================================
+   START AND BRIEFING
+   ========================================================= */
 
 startButton.addEventListener(
     "click",
@@ -714,7 +1035,9 @@ continueButton.addEventListener(
     }
 );
 
-/* CHALLENGE 1 */
+/* =========================================================
+   CHALLENGE 1
+   ========================================================= */
 
 challengeOneAnswers.forEach(
     function (button) {
@@ -746,7 +1069,7 @@ challengeOneAnswers.forEach(
                         challengeOneImage,
                         challengeOnePlaceholder,
                         "images/challenge-1-wide.jpg",
-                        "A wide shot of the distressed character in the room"
+                        "A wide shot of a distressed character sitting in a room"
                     );
 
                     button.classList.add(
@@ -754,7 +1077,7 @@ challengeOneAnswers.forEach(
                     );
 
                     challengeOneFeedback.textContent =
-                        "Not quite. The wide shot reveals more of the room, but the environment reduces access to the character's emotional reaction.";
+                        "Not quite. The wide shot reveals more of the room, but the environment reduces access to the character’s emotional reaction.";
 
                     challengeOneFeedback.classList.add(
                         "incorrect-feedback"
@@ -771,7 +1094,7 @@ challengeOneAnswers.forEach(
                         challengeOneImage,
                         challengeOnePlaceholder,
                         "images/challenge-1-medium.jpg",
-                        "A medium shot of the distressed character"
+                        "A medium shot of a distressed character"
                     );
 
                     button.classList.add(
@@ -796,11 +1119,11 @@ challengeOneAnswers.forEach(
                         challengeOneImage,
                         challengeOnePlaceholder,
                         "images/challenge-1-closeup.jpg",
-                        "A close-up of the distressed character's emotional reaction"
+                        "A close-up revealing the distressed character’s emotional reaction"
                     );
 
                     challengeOneFeedback.textContent =
-                        "Correct. A close-up reveals subtle facial emotion and creates intimacy. +100 XP";
+                        "Correct. A close-up reveals subtle facial emotion, concentrates audience attention and creates intimacy. +100 XP";
 
                     challengeOneFeedback.classList.add(
                         "correct-feedback"
@@ -838,7 +1161,9 @@ nextChallengeButton.addEventListener(
     }
 );
 
-/* CHALLENGE 2 */
+/* =========================================================
+   CHALLENGE 2
+   ========================================================= */
 
 challengeTwoAnswers.forEach(
     function (button) {
@@ -870,7 +1195,7 @@ challengeTwoAnswers.forEach(
                         challengeTwoImage,
                         challengeTwoPlaceholder,
                         "images/challenge-2-closeup.jpg",
-                        "A close-up of the isolated character"
+                        "A close-up of an isolated character"
                     );
 
                     button.classList.add(
@@ -878,7 +1203,7 @@ challengeTwoAnswers.forEach(
                     );
 
                     challengeTwoFeedback.textContent =
-                        "Not quite. The close-up reveals emotion, but it removes most of the environment and weakens the sense of isolation.";
+                        "Not quite. The close-up reveals emotion, but it removes most of the environment and weakens the visual sense of isolation.";
 
                     challengeTwoFeedback.classList.add(
                         "incorrect-feedback"
@@ -895,7 +1220,7 @@ challengeTwoAnswers.forEach(
                         challengeTwoImage,
                         challengeTwoPlaceholder,
                         "images/challenge-2-medium.jpg",
-                        "A medium shot of the character inside the warehouse"
+                        "A medium shot of a character standing inside a large location"
                     );
 
                     button.classList.add(
@@ -920,11 +1245,11 @@ challengeTwoAnswers.forEach(
                         challengeTwoImage,
                         challengeTwoPlaceholder,
                         "images/challenge-2-wide.jpg",
-                        "A wide shot of the character standing alone in a large warehouse"
+                        "A wide shot of a character standing alone in a large empty location"
                     );
 
                     challengeTwoFeedback.textContent =
-                        "Correct. The wide shot makes the character appear small within the vast environment, strongly emphasising isolation. +100 XP";
+                        "Correct. The wide shot makes the character appear small within the environment, strongly emphasising distance and isolation. +100 XP";
 
                     challengeTwoFeedback.classList.add(
                         "correct-feedback"
@@ -962,7 +1287,9 @@ thirdChallengeButton.addEventListener(
     }
 );
 
-/* CHALLENGE 3 */
+/* =========================================================
+   CHALLENGE 3
+   ========================================================= */
 
 challengeThreeAnswers.forEach(
     function (button) {
@@ -994,7 +1321,7 @@ challengeThreeAnswers.forEach(
                         challengeThreeImage,
                         challengeThreePlaceholder,
                         "images/challenge-3-wide.jpg",
-                        "A wide shot showing the character entering the room and discovering the visitor"
+                        "A wide shot showing a character entering a room and discovering a visitor"
                     );
 
                     button.classList.add(
@@ -1002,7 +1329,7 @@ challengeThreeAnswers.forEach(
                     );
 
                     challengeThreeFeedback.textContent =
-                        "Not quite. The wide shot clearly shows the room and both characters, but the emotional reaction becomes too distant.";
+                        "Not quite. The wide shot clearly presents the location and both characters, but the emotional reaction becomes too distant.";
 
                     challengeThreeFeedback.classList.add(
                         "incorrect-feedback"
@@ -1019,7 +1346,7 @@ challengeThreeAnswers.forEach(
                         challengeThreeImage,
                         challengeThreePlaceholder,
                         "images/challenge-3-closeup.jpg",
-                        "A close-up of the surprised character"
+                        "A close-up showing the surprised character’s emotional reaction"
                     );
 
                     button.classList.add(
@@ -1027,7 +1354,7 @@ challengeThreeAnswers.forEach(
                     );
 
                     challengeThreeFeedback.textContent =
-                        "Not quite. The close-up captures the surprise, but it removes the visitor and the character's approaching movement from the frame.";
+                        "Not quite. The close-up captures the surprise, but it removes the visitor and the character’s approaching movement from the frame.";
 
                     challengeThreeFeedback.classList.add(
                         "incorrect-feedback"
@@ -1044,7 +1371,7 @@ challengeThreeAnswers.forEach(
                         challengeThreeImage,
                         challengeThreePlaceholder,
                         "images/challenge-3-medium.jpg",
-                        "A medium shot showing the character's reaction and movement toward the visitor"
+                        "A medium shot showing the character’s reaction and movement toward the visitor"
                     );
 
                     challengeThreeFeedback.textContent =
@@ -1075,7 +1402,9 @@ challengeThreeAnswers.forEach(
     }
 );
 
-/* BADGE */
+/* =========================================================
+   BADGE SCREEN
+   ========================================================= */
 
 completeMissionButton.addEventListener(
     "click",
@@ -1091,8 +1420,9 @@ completeMissionButton.addEventListener(
         window.setTimeout(
             function () {
                 playBadgeSound();
+                launchConfetti(65);
             },
-            250
+            220
         );
     }
 );
@@ -1106,15 +1436,40 @@ continueReflectionButton.addEventListener(
     }
 );
 
-/* REFLECTION */
+/* =========================================================
+   REFLECTION
+   ========================================================= */
 
 reflectionText.addEventListener(
     "input",
     function () {
         characterCount.textContent =
             reflectionText.value.length;
+
+        if (
+            reflectionFeedback.textContent
+        ) {
+            reflectionFeedback.textContent =
+                "";
+        }
     }
 );
+
+document
+    .querySelectorAll(
+        'input[name="reflection-answer"]'
+    )
+    .forEach(
+        function (answer) {
+            answer.addEventListener(
+                "change",
+                function () {
+                    reflectionFeedback.textContent =
+                        "";
+                }
+            );
+        }
+    );
 
 submitReflectionButton.addEventListener(
     "click",
@@ -1132,7 +1487,7 @@ submitReflectionButton.addEventListener(
 
         if (!selectedReflection) {
             reflectionFeedback.textContent =
-                "Choose one shot size before submitting.";
+                "Choose one shot size before submitting your reflection.";
 
             playIncorrectSound();
 
@@ -1148,21 +1503,31 @@ submitReflectionButton.addEventListener(
 
             playIncorrectSound();
 
+            reflectionText.focus();
+
             return;
         }
 
         finalXpDisplay.textContent =
             xp;
 
-        playCorrectSound();
-
         showScreen(
             completionScreen
+        );
+
+        window.setTimeout(
+            function () {
+                playCompletionSound();
+                launchConfetti(110);
+            },
+            180
         );
     }
 );
 
-/* RESTART */
+/* =========================================================
+   REPLAY
+   ========================================================= */
 
 playAgainButton.addEventListener(
     "click",
@@ -1171,5 +1536,90 @@ playAgainButton.addEventListener(
     }
 );
 
-updateSoundButton();
+/* =========================================================
+   KEYBOARD SHORTCUTS
+   A, B AND C SELECT ANSWERS
+   ========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function (event) {
+        const activeTag =
+            document.activeElement
+                ?.tagName
+                ?.toLowerCase();
+
+        if (
+            activeTag === "textarea"
+            || activeTag === "input"
+        ) {
+            return;
+        }
+
+        const key =
+            event.key.toLowerCase();
+
+        if (
+            !["a", "b", "c"].includes(key)
+        ) {
+            return;
+        }
+
+        let activeButtons = null;
+
+        if (
+            !challengeOneScreen.classList.contains(
+                "hidden"
+            )
+        ) {
+            activeButtons =
+                challengeOneAnswers;
+        }
+
+        if (
+            !challengeTwoScreen.classList.contains(
+                "hidden"
+            )
+        ) {
+            activeButtons =
+                challengeTwoAnswers;
+        }
+
+        if (
+            !challengeThreeScreen.classList.contains(
+                "hidden"
+            )
+        ) {
+            activeButtons =
+                challengeThreeAnswers;
+        }
+
+        if (!activeButtons) {
+            return;
+        }
+
+        const keyIndex = {
+            a: 0,
+            b: 1,
+            c: 2
+        }[key];
+
+        const selectedButton =
+            activeButtons[keyIndex];
+
+        if (
+            selectedButton
+            && !selectedButton.disabled
+        ) {
+            selectedButton.click();
+        }
+    }
+);
+
+/* =========================================================
+   INITIALISATION
+   ========================================================= */
+
+updateSoundControl();
 updateChallengeProgress(1);
+runLoadingSequence();
